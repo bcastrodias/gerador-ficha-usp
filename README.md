@@ -13,4 +13,8 @@ um documento oficial. O código do programa passou a ser fixo, determinado pelo 
   público neste site estático).
 - Data de emissão = momento da consulta · início do mestrado fixo em 2026 · graduação
   na mesma área do mestrado.
+- Como a emissão ocorre poucos meses após a matrícula (aluno ainda no 1º semestre), os
+  marcos posteriores — exame de qualificação, depósito e defesa — aparecem **em branco
+  (pendentes)**. Não faria sentido exibir "Aprovado" numa defesa ainda não realizada, que
+  cairia sempre em data futura em relação à emissão.
 - Botão **Gerar PDF (2 páginas)** usa a impressão do navegador ("Salvar como PDF").

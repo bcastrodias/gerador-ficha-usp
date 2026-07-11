@@ -241,13 +241,16 @@ const NUSP = "11876540/2";
 const NACIONALIDADE = "Brasileiro (a)";
 const GRADINST = "Universidade de São Paulo";
 
-/* Trilha acadêmica fixa (plausível) — coerente com início em 01/02/2026
-   e prazo de depósito em 01/08/2028: qualificação < depósito < defesa < prazo máx. */
-const QUALIF     = "15/03/2027";   // aprovação no exame de qualificação
-const DEPOSITO   = "28/06/2028";   // depósito do trabalho (antes do limite 01/08/2028)
-const DEF_MAX    = "26/09/2028";   // data máxima para defesa
-const DEF_DATA   = "21/08/2028";   // data da defesa (após o depósito, antes do máximo)
-const DEF_RESULT = "Aprovado";     // resultado da defesa
+/* Trilha acadêmica coerente com o início em 01/02/2026 e a emissão em tempo real.
+   A ficha é impressa poucos meses após a matrícula (1º semestre ainda em curso),
+   então os marcos posteriores — exame de qualificação, depósito e defesa — AINDA
+   NÃO ocorreram e ficam em branco. Preenchê-los (mais ainda com "Aprovado") seria
+   impossível: cairiam sempre em data futura em relação à emissão. */
+const QUALIF     = "";   // exame de qualificação: ainda não realizado
+const DEPOSITO   = "";   // depósito do trabalho: ainda não realizado
+const DEF_MAX    = "";   // data máxima para defesa: só é definida após o depósito
+const DEF_DATA   = "";   // data da defesa: ainda não realizada
+const DEF_RESULT = "";   // resultado da defesa: pendente (defesa não realizada)
 
 /* ===== Estado do formulário ===== */
 const state = {
@@ -373,9 +376,9 @@ function render() {
       <div>Prof(a). Dr(a). ${esc(c.orientador)} - 01/02/2026 até o presente. Email: <a href="mailto:${esc(c.orientadorEmail)}">${esc(c.orientadorEmail)}</a></div>
 
       <div style="font-weight:700;">Proficiência em Línguas:</div>
-      <div>${esc(c.proficiencia)}, Aprovado em 01/02/2026</div>
+      <div>${esc(c.proficiencia)}, Aprovado em 13/05/2026</div>
 
-      <div style="font-weight:700;">Data de Aprovação no Exame de Qualificação:</div><div>Aprovado em ${QUALIF}</div>
+      <div style="font-weight:700;">Data de Aprovação no Exame de Qualificação:</div><div>${QUALIF}</div>
       <div style="font-weight:700;">Data do Depósito do Trabalho:</div><div>${DEPOSITO}</div>
       <div style="font-weight:700;">Título do Trabalho:</div><div>${esc(c.titulo)}</div>
       <div style="font-weight:700;">Data Máxima para Defesa:</div><div>${DEF_MAX}</div>
