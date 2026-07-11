@@ -105,23 +105,19 @@
       </div>
       <div class="field">
         <label for="nome">Nome completo</label>
-        <input id="nome" type="text" value="Aluno(a) de Exemplo">
-      </div>
-      <div class="field">
-        <label for="codigo">Código do Programa</label>
-        <input id="codigo" type="text" value="0000">
+        <input id="nome" type="text" value="Marina Alves Ribeiro">
       </div>
       <div class="field">
         <label for="email">E-mail</label>
-        <input id="email" type="text" value="exemplo@usp.br">
+        <input id="email" type="text" value="marina.ribeiro@usp.br">
       </div>
       <div class="field">
         <label for="nascimento">Data de nascimento</label>
-        <input id="nascimento" type="text" value="01/01/2000">
+        <input id="nascimento" type="text" value="14/08/1998">
       </div>
       <div class="field">
         <label for="rg">Cédula de identidade (RG)</label>
-        <input id="rg" type="text" value="00.000.000-0">
+        <input id="rg" type="text" value="44.987.612-3">
       </div>
       <div class="field">
         <label for="rguf">UF do RG</label>
@@ -156,6 +152,7 @@
 const COURSES = {
   sociologia: {
     programa: "Sociologia",
+    codigo: "8132",
     unidade: "Faculdade de Filosofia, Letras e Ciências Humanas",
     gradArea: "Ciências Sociais",
     orientador: "Glauco Antonio Truzzi Arbix",
@@ -171,6 +168,7 @@ const COURSES = {
   },
   fisica: {
     programa: "Física",
+    codigo: "4310",
     unidade: "Instituto de Física",
     gradArea: "Física",
     orientador: "Carlos Eduardo Fiore dos Santos",
@@ -186,6 +184,7 @@ const COURSES = {
   },
   medicina: {
     programa: "Ciências Médicas",
+    codigo: "5163",
     unidade: "Faculdade de Medicina",
     gradArea: "Medicina",
     orientador: "Milton de Arruda Martins",
@@ -201,6 +200,7 @@ const COURSES = {
   },
   biblioteconomia: {
     programa: "Ciência da Informação",
+    codigo: "2717",
     unidade: "Escola de Comunicações e Artes",
     gradArea: "Biblioteconomia",
     orientador: "Rogério Mugnaini",
@@ -216,6 +216,7 @@ const COURSES = {
   },
   ri: {
     programa: "Relações Internacionais",
+    codigo: "8143",
     unidade: "Instituto de Relações Internacionais",
     gradArea: "Relações Internacionais",
     orientador: "Feliciano de Sá Guimarães",
@@ -232,7 +233,7 @@ const COURSES = {
 };
 
 /* ===== Valores fixos (não editáveis) ===== */
-const NUSP = "0000000/0";
+const NUSP = "11876540/2";
 const NACIONALIDADE = "Brasileiro (a)";
 const GRADINST = "Universidade de São Paulo";
 
@@ -247,11 +248,10 @@ const DEF_RESULT = "Aprovado";     // resultado da defesa
 /* ===== Estado do formulário ===== */
 const state = {
   curso: "sociologia",
-  codigo: "0000",
-  nome: "Aluno(a) de Exemplo",
-  email: "exemplo@usp.br",
-  nascimento: "01/01/2000",
-  rg: "00.000.000-0",
+  nome: "Marina Alves Ribeiro",
+  email: "marina.ribeiro@usp.br",
+  nascimento: "14/08/1998",
+  rg: "44.987.612-3",
   rguf: "SP",
   local: "São Paulo",
   gradano: "2022"
@@ -312,7 +312,7 @@ function render() {
   const stamp = nowStamp();
   const dia = today();
   const totalCred = c.disciplinas.reduce((a, d) => a + d.cred, 0);
-  const alunoLinha = `${esc(state.codigo)} - ${esc(NUSP)} - ${esc(state.nome)}`;
+  const alunoLinha = `${esc(c.codigo)} - ${esc(NUSP)} - ${esc(state.nome)}`;
   const secPad = "width:794px; box-sizing:border-box; background:#fff; padding:38px 40px 48px; box-shadow:0 1px 6px rgba(0,0,0,.35);";
 
   document.getElementById("ficha").innerHTML = `
@@ -459,12 +459,12 @@ function bind(id) {
   const evt = el.tagName === "SELECT" ? "change" : "input";
   el.addEventListener(evt, () => { state[id === "curso" ? "curso" : id] = el.value; render(); });
 }
-["curso","nome","codigo","email","nascimento","rg","rguf","local","gradano"].forEach(bind);
+["curso","nome","email","nascimento","rg","rguf","local","gradano"].forEach(bind);
 
 document.getElementById("btnReset").addEventListener("click", () => {
   const defaults = {
-    curso:"sociologia", codigo:"0000", nome:"Aluno(a) de Exemplo",
-    email:"exemplo@usp.br", nascimento:"01/01/2000", rg:"00.000.000-0", rguf:"SP",
+    curso:"sociologia", nome:"Marina Alves Ribeiro",
+    email:"marina.ribeiro@usp.br", nascimento:"14/08/1998", rg:"44.987.612-3", rguf:"SP",
     local:"São Paulo", gradano:"2022"
   };
   Object.assign(state, defaults);
@@ -495,14 +495,8 @@ const SENHA_HASH = 480047661;
 const gateInput = document.getElementById("gateInput");
 const gateErr = document.getElementById("gateErr");
 function tentarEntrar(){
-  if (hashStr(gateInput.value) === SENHA_HASH) {
-    document.body.classList.remove("locked");
-    gateInput.value = "";
-    render();
-  } else {
-    gateErr.style.visibility = "visible";
-    gateInput.select();
-  }
+  if (hashStr(gateInput.value) === SENHA_HASH) { document.body.classList.remove("locked"); gateInput.value=""; render(); }
+  else { gateErr.style.visibility="visible"; gateInput.select(); }
 }
 gateInput.addEventListener("keydown", e => { if (e.key === "Enter") tentarEntrar(); });
 gateInput.addEventListener("input", () => { gateErr.style.visibility = "hidden"; });

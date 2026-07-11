@@ -5,8 +5,9 @@ sistema **Janus** (USP), preenchendo automaticamente unidade, orientador e disci
 conforme o curso escolhido (Sociologia, Física, Medicina, Biblioteconomia/Ciência da
 Informação, Relações Internacionais).
 
-**Esta é uma versão de demonstração:** os dados pessoais são fictícios ("Aluno(a) de
-Exemplo", RG/Nº USP zerados). É um modelo/mock — não é um documento oficial.
+**Esta é uma versão de demonstração:** os dados pessoais são de uma pessoa fictícia
+("Marina Alves Ribeiro"), preenchidos apenas como exemplo. É um modelo/mock — não é
+um documento oficial. O código do programa passou a ser fixo, determinado pelo curso.
 
 - Palavra-passe da tela inicial: `subete` (proteção apenas cosmética — o conteúdo é
   público neste site estático).
